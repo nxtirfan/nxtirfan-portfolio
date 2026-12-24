@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   output: 'static',
-  site: 'https://nxtirfan.github.io',
+  site: 'https://nxtirfan.tech',
   vite: {
     plugins: [tailwindcss()],
   },
