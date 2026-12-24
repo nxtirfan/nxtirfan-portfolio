@@ -38,7 +38,7 @@ Alternating calm surface bands separated by single `1px solid var(--line)` rules
 | Band | Surface | Layout | Purpose |
 | --- | --- | --- | --- |
 | Header | `--page` (sticky) | 3-col (`1fr auto 1fr`) | Name, `Home / Work / About`, theme toggle, single `Contact` CTA. |
-| Hero | `--page` + subtle fading grid | Left-aligned editorial intro | Plain positioning statement + 2 quiet actions. **No out-of-context SaaS metrics** (e.g., no random `0.852` counter). |
+| Hero | `--page` + subtle fading grid | 2-col split (`1.12fr : 0.88fr`) | Plain positioning statement + 2 quiet actions left; transparent duotone plum line-art (Shinonome Ena contour) with balanced top/bottom padding, 4-edge outer fade, and 4 smaller asymmetric translucent planes behind the portrait right. Zero emoji stickers, zero out-of-context counters. |
 | Anchor Strip | `--surface` (`border-block`) | 3-col jump strip | Replaces marketing logo marquees with real work anchors: Attendify, SMDS Paper, FlyRank & BPS. |
 | Attendify | `--page` | Asymmetric `2fr : 3fr` split | Interactive 3-step walkthrough (`Admin dashboard`, `Live monitoring`, `AWS architecture`) driving an elevated browser window. |
 | Published Research | `--surface` (`border-t`) | Asymmetric `0.82fr : 1.18fr` split | Large stacked heading left; single clean research card with metric bars and DOI right. |

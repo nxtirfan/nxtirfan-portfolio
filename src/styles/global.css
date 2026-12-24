@@ -25,6 +25,9 @@
     --footer-bg: #130f1e;
     --footer-ink: #f5f2fa;
     --footer-muted: #c2b8d4;
+    --hero-tile-solid: #efeaf6;
+    --hero-tile-accent: #e2d6ef;
+    --hero-tile-soft: color-mix(in oklab, #6d3f85 6.5%, transparent);
     --window-shadow: 0 24px 60px -22px rgba(109, 63, 133, 0.24), 0 6px 18px -8px rgba(20, 17, 28, 0.08);
   }
 
@@ -45,6 +48,9 @@
     --footer-bg: #0e0d12;
     --footer-ink: #eceaf2;
     --footer-muted: #9e96ae;
+    --hero-tile-solid: #211c2d;
+    --hero-tile-accent: #2d2540;
+    --hero-tile-soft: color-mix(in oklab, #9a74b8 12%, transparent);
     --window-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
   }
 
@@ -94,14 +100,27 @@
   }
 }
 
-/* Subtle blueprint square grid framing the left-aligned hero */
+/* Subtle blueprint square grid spanning hero text and transparent art cutouts */
 .hero-grid {
   background-image:
     linear-gradient(to right, var(--line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--line) 1px, transparent 1px);
   background-size: 32px 32px;
-  opacity: 0.45;
-  mask-image: radial-gradient(ellipse 68% 85% at 24% 48%, #000 20%, transparent 78%);
+  opacity: 0.5;
+  -webkit-mask-image: radial-gradient(ellipse 88% 92% at 54% 50%, #000 30%, transparent 86%);
+  mask-image: radial-gradient(ellipse 88% 92% at 54% 50%, #000 30%, transparent 86%);
+}
+
+/* Balanced 4-edge outer fade; face, eyes, hair, bow, and pen remain 100% crisp */
+.hero-art-mask {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 18%, #000 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 5%, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 18%, #000 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 5%, #000 80%, transparent 100%);
+  mask-composite: intersect;
 }
 
 /* Tight architectural headings */
@@ -151,38 +170,32 @@
   background-color: var(--brand-hover);
 }
 
-/* Interactive step list (djaga.id .home-product pattern) */
+/* Interactive vertical step list — left indicator hugs active row cleanly */
 .step-btn {
   position: relative;
   display: flex;
   width: 100%;
   align-items: baseline;
   gap: 14px;
-  padding: 16px 0;
+  padding: 15px 14px;
   border-bottom: 1px solid var(--line);
+  border-left: 2px solid transparent;
   background: transparent;
   text-align: left;
   cursor: pointer;
   color: var(--muted);
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .step-btn:hover {
   color: var(--ink);
+  background-color: var(--surface);
 }
 
 .step-btn[aria-selected="true"] {
   color: var(--ink);
-}
-
-.step-btn[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 100%;
-  height: 2px;
-  background-color: var(--brand);
+  background-color: var(--mist);
+  border-left-color: var(--brand);
 }
 
 .step-panel[hidden] {
@@ -196,6 +209,21 @@
   background-color: var(--page);
   box-shadow: var(--window-shadow);
   overflow: hidden;
+}
+
+/* Signature Niigo vertical gradient (adapted from archive .brand-num: #4a4468 -> #c9a9e8) */
+.niigo-grad-text {
+  background: linear-gradient(180deg, #3e2c59 10%, #7d4599 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root.dark .niigo-grad-text {
+  background: linear-gradient(180deg, #5e5484 0%, #c9a9e8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .font-tnum {

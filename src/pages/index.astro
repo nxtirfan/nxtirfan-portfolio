@@ -5,34 +5,87 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import dashboardImg from '../assets/attendify-dashboard.png';
 import monitoringImg from '../assets/attendify-monitoring.png';
-import { profile, project, research, experience, education } from '../data/portfolio';
+import enaLightImg from '../assets/ena-light.png';
+import enaDarkImg from '../assets/ena-dark.png';
+import { profile, project, kaggle, research, experience, education } from '../data/portfolio';
 ---
 
 <BaseLayout>
   <Navbar />
 
   <main id="main-content">
-    <!-- Hero: left-aligned editorial intro + real work anchor strip (no random SaaS counter) -->
+    <!-- Hero: balanced editorial split sized to keep hero + anchor strip whole on laptop viewports -->
     <section id="top" class="relative overflow-hidden">
       <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
-      <div class="shell relative py-20 sm:py-28 lg:py-32">
-        <div class="max-w-3xl">
-          <p class="text-sm font-medium text-[var(--muted)]">
-            Semarang, Indonesia
-          </p>
-          <h1 class="display-h1 mt-4 text-[var(--ink)]">
-            Building cloud systems and <span class="text-[var(--brand-ink)]">explainable ML.</span>
-          </h1>
-          <p class="mt-6 max-w-xl text-base leading-relaxed text-[var(--secondary)] sm:text-[18px]">
-            I am {profile.name}, a Statistics and Data Science student at UNNES. I build backend services on AWS and publish applied machine learning research.
-          </p>
-          <div class="mt-8 flex flex-wrap items-center gap-5">
-            <a href="#attendify" class="btn-brand">
-              See selected work
-            </a>
-            <a href="/about" class="text-link text-sm">
-              About and background →
-            </a>
+      <div class="shell relative py-12 sm:py-14 lg:py-12">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
+          <div class="max-w-2xl">
+            <p class="text-sm font-medium text-[var(--muted)]">
+              Semarang, Indonesia
+            </p>
+            <h1 class="display-h1 mt-4 text-[var(--ink)]">
+              Building cloud systems and <span class="niigo-grad-text">explainable ML.</span>
+            </h1>
+            <p class="mt-6 max-w-xl text-base leading-relaxed text-[var(--secondary)] sm:text-[18px]">
+              I am {profile.name}, a Statistics and Data Science student at UNNES. I build backend services on AWS and publish applied machine learning research.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-5">
+              <a href="#attendify" class="btn-brand">
+                See selected work
+              </a>
+              <a href="/about" class="text-link text-sm">
+                About and background →
+              </a>
+            </div>
+          </div>
+
+          <!-- 4 asymmetric transparent planes smaller than the artwork so line-art flows past them -->
+          <div
+            class="relative mx-auto w-full max-w-[380px] sm:max-w-[420px] lg:mr-0 lg:ml-auto lg:max-w-[460px]"
+            aria-hidden="true"
+          >
+            <div class="pointer-events-none absolute inset-0">
+              <!-- Unified calm wash behind Ena's head, face, and smile (zero edges crossing facial features) -->
+              <div
+                class="absolute"
+                style="top: 11%; left: 27%; width: 52%; height: 59%; background-color: var(--hero-tile-solid);"
+              ></div>
+              <!-- Upper-left open drafted outline pane -->
+              <div
+                class="absolute border border-[var(--line-strong)] bg-transparent"
+                style="top: 3%; left: 13%; width: 22%; height: 24%;"
+              ></div>
+              <!-- Lower-left frosted translucent pane revealing the blueprint grid -->
+              <div
+                class="absolute"
+                style="bottom: 19%; left: 9%; width: 28%; height: 26%; background-color: var(--hero-tile-soft);"
+              ></div>
+              <!-- Lower-right calm plum anchor block kept cleanly below chin/smile over collar & pen -->
+              <div
+                class="absolute"
+                style="bottom: 10%; right: 8%; width: 22%; height: 21%; background-color: var(--hero-tile-accent);"
+              ></div>
+            </div>
+
+            <!-- Transparent duotone line-art dissolving smoothly at all 4 outer edges -->
+            <div class="hero-art-mask relative z-10">
+              <Image
+                src={enaLightImg}
+                alt=""
+                class="block aspect-[1040/1000] w-full object-cover object-top dark:hidden"
+                widths={[480, 960]}
+                sizes="(max-width: 1024px) 420px, 460px"
+                loading="eager"
+              />
+              <Image
+                src={enaDarkImg}
+                alt=""
+                class="hidden aspect-[1040/1000] w-full object-cover object-top dark:block"
+                widths={[480, 960]}
+                sizes="(max-width: 1024px) 420px, 460px"
+                loading="eager"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -49,20 +102,20 @@ import { profile, project, research, experience, education } from '../data/portf
             Live GPS attendance app on AWS EC2
           </p>
         </a>
-        <a href="#research" class="group block py-6 transition-colors sm:px-8">
+        <a href="#kaggle" class="group block py-6 transition-colors sm:px-8">
+          <div class="text-sm font-semibold text-[var(--ink)] transition-colors group-hover:text-[var(--brand-ink)]">
+            Kaggle Silver Medal
+          </div>
+          <p class="mt-1 text-[13px] text-[var(--muted)]">
+            Rank 272 of 6,299 teams in RSNA medical CV
+          </p>
+        </a>
+        <a href="#research" class="group block py-6 transition-colors sm:pl-8">
           <div class="text-sm font-semibold text-[var(--ink)] transition-colors group-hover:text-[var(--brand-ink)]">
             SMDS Journal
           </div>
           <p class="mt-1 text-[13px] text-[var(--muted)]">
             Published coastal flood mapping paper
-          </p>
-        </a>
-        <a href="/about" class="group block py-6 transition-colors sm:pl-8">
-          <div class="text-sm font-semibold text-[var(--ink)] transition-colors group-hover:text-[var(--brand-ink)]">
-            FlyRank &amp; BPS
-          </div>
-          <p class="mt-1 text-[13px] text-[var(--muted)]">
-            Backend AI internship and census validation
           </p>
         </a>
       </div>
@@ -187,8 +240,75 @@ import { profile, project, research, experience, education } from '../data/portf
       </div>
     </section>
 
-    <!-- Asymmetric Section 2: Published Research (djaga.id .home-news split) -->
-    <section id="research" class="border-t border-[var(--line)] bg-[var(--surface)]">
+    <!-- Asymmetric Section 2: Kaggle RSNA Silver Medal -->
+    <section id="kaggle" class="border-t border-[var(--line)] bg-[var(--surface)]">
+      <div class="shell py-20 sm:py-28">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
+          <div>
+            <p class="text-[13px] font-semibold text-[var(--brand-ink)]">
+              Kaggle {kaggle.medal}
+            </p>
+            <h2 class="display-h2 mt-3 text-[var(--ink)]">
+              {kaggle.name}
+            </h2>
+            <p class="mt-4 max-w-md text-[15px] leading-relaxed text-[var(--secondary)]">
+              {kaggle.summary}
+            </p>
+            <div class="mt-7 flex flex-wrap gap-5 text-sm">
+              <a href="/work/rsna-knee" class="text-link">
+                Read competition breakdown →
+              </a>
+              <a href={kaggle.url} target="_blank" rel="noopener" class="font-medium text-[var(--secondary)] transition-colors hover:text-[var(--ink)]">
+                Kaggle page ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--line)] bg-[var(--page)] p-6 sm:p-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <div class="text-sm text-[var(--muted)]">Final leaderboard standing</div>
+                <div class="mt-1 text-4xl font-semibold tracking-tight text-[var(--ink)] font-tnum sm:text-5xl">
+                  #{kaggle.rank}
+                  <span class="text-lg font-normal text-[var(--muted)]"> / {kaggle.totalTeams.toLocaleString('en-US')} teams</span>
+                </div>
+              </div>
+              <span class="text-sm font-semibold text-[var(--brand-ink)]">{kaggle.topPercent}</span>
+            </div>
+
+            <!-- Calm percentile track showing top 4.3% position with accurate 5% cutoff tick -->
+            <div class="mt-6">
+              <div class="relative h-2.5 overflow-hidden rounded-full bg-[var(--line)]">
+                <div class="h-full rounded-full bg-[var(--brand)]" style="width: 4.3%" />
+                <span class="absolute top-0 bottom-0 left-[5%] w-px bg-[var(--ink)]/35" aria-hidden="true" />
+              </div>
+              <div class="mt-2 flex justify-between text-xs text-[var(--muted)] font-tnum">
+                <span>1st place (silver cutoff at 5%)</span>
+                <span>{kaggle.totalTeams.toLocaleString('en-US')} teams</span>
+              </div>
+            </div>
+
+            <div class="mt-7 grid grid-cols-1 gap-4 border-t border-[var(--line)] pt-6 text-sm sm:grid-cols-3">
+              <div>
+                <div class="font-medium text-[var(--ink)]">DICOM Audit</div>
+                <p class="mt-0.5 text-xs leading-relaxed text-[var(--secondary)]">Artifacts, metadata &amp; corrupt slice checks</p>
+              </div>
+              <div>
+                <div class="font-medium text-[var(--ink)]">Weak Labels</div>
+                <p class="mt-0.5 text-xs leading-relaxed text-[var(--secondary)]">Extracted from clinical radiology reports</p>
+              </div>
+              <div>
+                <div class="font-medium text-[var(--ink)]">DINOv2</div>
+                <p class="mt-0.5 text-xs leading-relaxed text-[var(--secondary)]">Validated on gold-standard subsets</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric Section 3: Published Research (djaga.id .home-news split) -->
+    <section id="research" class="border-t border-[var(--line)] bg-[var(--page)]">
       <div class="shell py-20 sm:py-28">
         <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
           <div>
@@ -244,7 +364,7 @@ import { profile, project, research, experience, education } from '../data/portf
     </section>
 
     <!-- Minimal Open Background Row (zero boxed cards) -->
-    <section class="border-t border-[var(--line)]">
+    <section class="border-t border-[var(--line)] bg-[var(--surface)]">
       <div class="shell py-20 sm:py-24">
         <div class="grid grid-cols-1 gap-8 md:grid-cols-[0.82fr_1.18fr] md:gap-16">
           <div>
@@ -252,7 +372,7 @@ import { profile, project, research, experience, education } from '../data/portf
               Background
             </h2>
             <p class="mt-2 text-sm text-[var(--secondary)]">
-              Selected roles and education.
+              Selected roles, education, and competition entries.
             </p>
             <a href="/about" class="text-link mt-5 inline-block text-sm">
               Full timeline and credentials →
