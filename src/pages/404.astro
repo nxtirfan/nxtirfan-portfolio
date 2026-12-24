@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+---
+
+<BaseLayout title="404 — Not Found | M. Irfan Al Hakim">
+  <Navbar />
+  <main class="shell flex min-h-[calc(100svh-70px)] flex-col justify-center">
+    <p class="text-sm font-medium text-[var(--brand-ink)]">Error 404</p>
+    <h1 class="display-h1 mt-2 text-[var(--ink)]">Page not found</h1>
+    <p class="mt-4 text-base text-[var(--secondary)]">
+      The requested route does not exist or has been moved.
+    </p>
+    <a href="/" class="text-link mt-7 w-fit text-sm">← Return home</a>
+  </main>
+</BaseLayout>

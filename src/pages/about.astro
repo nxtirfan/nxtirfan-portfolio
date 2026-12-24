@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { profile, experience, education, certification, stackGroups } from '../data/portfolio';
+---
+
+<BaseLayout
+  title="About | M. Irfan Al Hakim"
+  description="Experience, education, MTCNA certification, and technical background of M. Irfan Al Hakim."
+>
+  <Navbar />
+
+  <main id="main-content" class="shell py-14 sm:py-20">
+    <a href="/" class="text-sm text-[var(--muted)] transition-colors hover:text-[var(--ink)]">
+      ← Back to home
+    </a>
+
+    <header class="mt-8 border-b border-[var(--line)] pb-12">
+      <div class="max-w-2xl">
+        <h1 class="display-h1 text-[var(--ink)]">About</h1>
+        <p class="mt-5 text-base leading-relaxed text-[var(--secondary)] sm:text-lg">
+          {profile.bio} My background bridges academic statistics, applied machine learning, and hands-on networking and AWS infrastructure.
+        </p>
+      </div>
+    </header>
+
+    <section class="grid grid-cols-1 gap-8 py-14 md:grid-cols-[0.75fr_1.25fr] md:gap-16">
+      <h2 class="text-xl font-semibold tracking-tight text-[var(--ink)]">Experience</h2>
+      <ol class="divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
+        {experience.map((item) => (
+          <li class="py-6">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-base font-medium text-[var(--ink)]">{item.role}</h3>
+              <span class="text-xs text-[var(--muted)] font-tnum">{item.period}</span>
+            </div>
+            <p class="mt-0.5 text-sm text-[var(--brand-ink)]">{item.org}</p>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--secondary)]">{item.summary}</p>
+            {item.bullets && (
+              <ul class="mt-2 space-y-1.5 text-sm leading-relaxed text-[var(--secondary)]">
+                {item.bullets.map((b) => (
+                  <li class="flex gap-2.5">
+                    <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--muted)]" aria-hidden="true"></span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="credentials" class="grid grid-cols-1 gap-8 border-t border-[var(--line)] py-14 md:grid-cols-[0.75fr_1.25fr] md:gap-16">
+      <h2 class="text-xl font-semibold tracking-tight text-[var(--ink)]">Education &amp; certification</h2>
+      <div class="divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
+        {education.map((edu) => (
+          <div class="py-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-[15px] font-medium text-[var(--ink)]">{edu.degree}</h3>
+              <span class="text-xs text-[var(--muted)] font-tnum">{edu.period}</span>
+            </div>
+            <p class="mt-0.5 text-sm text-[var(--secondary)]">{edu.school}</p>
+            <p class="mt-1 text-xs text-[var(--muted)]">{edu.note}</p>
+          </div>
+        ))}
+        <div class="flex flex-wrap items-baseline justify-between gap-4 py-5">
+          <div>
+            <h3 class="text-[15px] font-medium text-[var(--ink)]">{certification.title}</h3>
+            <p class="mt-0.5 text-sm text-[var(--secondary)]">{certification.issuer} ({certification.validity})</p>
+          </div>
+          <a href={certification.url} target="_blank" rel="noopener" class="text-link text-sm">
+            Verify ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 gap-8 border-t border-[var(--line)] py-14 md:grid-cols-[0.75fr_1.25fr] md:gap-16">
+      <h2 class="text-xl font-semibold tracking-tight text-[var(--ink)]">Tools &amp; stack</h2>
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-3">
+        {stackGroups.map((group) => (
+          <div>
+            <h3 class="text-sm font-medium text-[var(--ink)]">{group.label}</h3>
+            <ul class="mt-3 space-y-1.5 text-sm text-[var(--secondary)]">
+              {group.items.map((tech) => (
+                <li>{tech}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

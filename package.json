@@ -1,0 +1,23 @@
+{
+  "name": "nxtirfan-portfolio",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@tailwindcss/vite": "4.2.4",
+    "astro": "6.4.8",
+    "tailwindcss": "4.2.4"
+  },
+  "overrides": {
+    "vite": "7.3.8"
+  }
+}

@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { research } from '../../data/portfolio';
+---
+
+<BaseLayout
+  title="SMDS Research — Case Study | M. Irfan Al Hakim"
+  description="Published research on comparative explainable ensemble learning for flood susceptibility mapping in the Semarang–Demak coastal area."
+>
+  <Navbar />
+
+  <main id="main-content" class="shell py-14 sm:py-20">
+    <a href="/" class="text-sm text-[var(--muted)] transition-colors hover:text-[var(--ink)]">
+      ← Back to home
+    </a>
+
+    <header class="mt-8 border-b border-[var(--line)] pb-12">
+      <p class="text-[13px] font-medium text-[var(--brand-ink)]">SMDS Journal, Vol. 1 No. 1</p>
+      <h1 class="mt-3 max-w-4xl text-[clamp(1.85rem,3.4vw,2.75rem)] font-semibold leading-tight tracking-[-0.04em] text-[var(--ink)]">
+        {research.title}
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--secondary)]">
+        {research.subtitle}. {research.summary}
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-5">
+        <a href={research.url} target="_blank" rel="noopener" class="btn-brand">
+          Read on UNNES Journal ↗
+        </a>
+        <span class="text-sm text-[var(--muted)]">DOI {research.doi}</span>
+      </div>
+
+      <dl class="mt-10 grid grid-cols-1 gap-6 text-sm sm:grid-cols-3">
+        <div class="sm:col-span-2">
+          <dt class="text-xs text-[var(--muted)]">Authors</dt>
+          <dd class="mt-1 leading-relaxed text-[var(--ink)]">{research.authors}</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-[var(--muted)]">Dataset</dt>
+          <dd class="mt-1 font-medium text-[var(--ink)] font-tnum">1,870 samples (935 flood, 935 non-flood)</dd>
+        </div>
+      </dl>
+    </header>
+
+    <section class="py-14">
+      <h2 class="display-h2 text-[var(--ink)]">Model results</h2>
+      <p class="mt-3 text-[15px] text-[var(--secondary)]">
+        Best overall discrimination was achieved by {research.bestModel} on the balanced test split.
+      </p>
+
+      <div class="mt-8 max-w-2xl rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
+        <div class="space-y-5">
+          {research.metrics.map((m) => (
+            <div class="grid grid-cols-[6rem_1fr_3.5rem] items-center gap-4">
+              <span class="text-sm font-medium text-[var(--ink)]">{m.label}</span>
+              <div class="h-2.5 overflow-hidden rounded-full bg-[var(--line)]">
+                <div class="h-full rounded-full bg-[var(--brand)]" style={`width: ${Math.round(m.value * 1000) / 10}%`} />
+              </div>
+              <span class="text-right font-mono text-sm font-medium text-[var(--ink)] font-tnum">{m.value.toFixed(3)}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-[var(--line)] py-14">
+      <h2 class="display-h2 text-[var(--ink)]">Methodology</h2>
+      <ol class="mt-8 divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
+        {research.pipeline.map((item) => (
+          <li class="grid grid-cols-1 gap-2 py-5 sm:grid-cols-[4rem_14rem_1fr] sm:items-baseline">
+            <span class="font-mono text-xs text-[var(--brand-ink)] font-tnum">{item.step}</span>
+            <h3 class="text-[15px] font-medium text-[var(--ink)]">{item.label}</h3>
+            <p class="text-sm text-[var(--secondary)]">{item.detail}</p>
+          </li>
+        ))}
+      </ol>
+
+      <p class="mt-6 text-sm text-[var(--secondary)]">
+        Algorithms compared: {research.models.join(', ')}.
+      </p>
+      <p class="mt-3 text-xs leading-relaxed text-[var(--muted)]">
+        Sentinel-1-derived flood inventory serves as the supervised binary target for training and evaluation, distinct from the final modeled flood susceptibility map.
+      </p>
+    </section>
+
+    <div class="flex justify-between border-t border-[var(--line)] pt-8 text-sm">
+      <a href="/work/attendify" class="text-[var(--muted)] hover:text-[var(--ink)]">← Attendify</a>
+      <a href="/about" class="text-link">About and CV →</a>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

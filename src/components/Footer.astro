@@ -1,0 +1,51 @@
+---
+import { profile } from '../data/portfolio';
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-[var(--footer-bg)] text-[var(--footer-ink)]">
+  <div class="shell py-16 sm:py-20">
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-[1.3fr_1fr]">
+      <div>
+        <div class="inline-flex items-center gap-2.5 text-base font-semibold tracking-tight">
+          <span class="inline-flex h-5 w-5 items-center justify-center rounded-[5px] bg-[var(--brand)]" aria-hidden="true">
+            <span class="h-1.5 w-1.5 rotate-45 bg-white"></span>
+          </span>
+          <span>{profile.name}</span>
+        </div>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-[var(--footer-muted)]">
+          {profile.availability}
+        </p>
+        <p class="mt-5">
+          <a href={`mailto:${profile.email}`} class="text-sm font-medium text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">
+            {profile.email}
+          </a>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 text-sm">
+        <div>
+          <h3 class="text-xs font-medium text-[var(--footer-muted)]">Work</h3>
+          <ul class="mt-4 space-y-2.5">
+            <li><a href="/work/attendify" class="text-white/90 transition-colors hover:text-white">Attendify</a></li>
+            <li><a href="/work/smds" class="text-white/90 transition-colors hover:text-white">SMDS Research</a></li>
+            <li><a href="https://attendify-app.xyz" target="_blank" rel="noopener" class="text-white/90 transition-colors hover:text-white">Live App ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs font-medium text-[var(--footer-muted)]">Links</h3>
+          <ul class="mt-4 space-y-2.5">
+            <li><a href="/about" class="text-white/90 transition-colors hover:text-white">About</a></li>
+            <li><a href={profile.github} target="_blank" rel="noopener" class="text-white/90 transition-colors hover:text-white">GitHub ↗</a></li>
+            <li><a href={profile.linkedin} target="_blank" rel="noopener" class="text-white/90 transition-colors hover:text-white">LinkedIn ↗</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[var(--footer-muted)]">
+      <span>© {year} {profile.name}</span>
+      <a href="#top" class="transition-colors hover:text-white">↑ Back to top</a>
+    </div>
+  </div>
+</footer>

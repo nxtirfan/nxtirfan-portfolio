@@ -1,5 +1,17 @@
-# nxtirfan-portfolio — abaikan file lokal tugas
-.cloudflared/
-.wrangler/
-node_modules/
+# build output
 dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# environment
+.env
+.env.*
+!.env.example
+
+# OS / sync noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

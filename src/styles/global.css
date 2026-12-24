@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  /* Light default inspired by djaga.id with Niigo plum brand palette */
+  :root {
+    color-scheme: light;
+    --page: #ffffff;
+    --surface: #f8f7fb;
+    --mist: #f3effa;
+    --line: #e6e2ee;
+    --line-strong: #d3cbe0;
+    --ink: #14111c;
+    --secondary: #4e475e;
+    --muted: #6c647d;
+    --brand: #6d3f85;
+    --brand-hover: #58316d;
+    --brand-ink: #64367c;
+    --footer-bg: #130f1e;
+    --footer-ink: #f5f2fa;
+    --footer-muted: #c2b8d4;
+    --window-shadow: 0 24px 60px -22px rgba(109, 63, 133, 0.24), 0 6px 18px -8px rgba(20, 17, 28, 0.08);
+  }
+
+  /* Optional calm dark mode (matte slate-plum, zero neon) */
+  :root.dark {
+    color-scheme: dark;
+    --page: #131217;
+    --surface: #1a1820;
+    --mist: #1f1b29;
+    --line: #2c2836;
+    --line-strong: #3e384c;
+    --ink: #eceaf2;
+    --secondary: #b0a9bd;
+    --muted: #8c849b;
+    --brand: #9a74b8;
+    --brand-hover: #b18fcf;
+    --brand-ink: #c6a8df;
+    --footer-bg: #0e0d12;
+    --footer-ink: #eceaf2;
+    --footer-muted: #9e96ae;
+    --window-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  html {
+    background-color: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--page);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--brand);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.shell {
+  width: min(100% - 40px, 1200px);
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .shell {
+    width: min(100% - 72px, 1200px);
+  }
+}
+
+/* Subtle blueprint square grid framing the left-aligned hero */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.45;
+  mask-image: radial-gradient(ellipse 68% 85% at 24% 48%, #000 20%, transparent 78%);
+}
+
+/* Tight architectural headings */
+.display-h1 {
+  font-size: clamp(2.4rem, 5.2vw, 4.25rem);
+  font-weight: 650;
+  line-height: 1.06;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+
+.display-h2 {
+  font-size: clamp(1.85rem, 3.4vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.044em;
+  text-wrap: balance;
+}
+
+.text-link {
+  color: var(--brand-ink);
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.text-link:hover {
+  opacity: 0.78;
+}
+
+.btn-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding-inline: 18px;
+  border-radius: 8px;
+  background-color: var(--brand);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.btn-brand:hover {
+  background-color: var(--brand-hover);
+}
+
+/* Interactive step list (djaga.id .home-product pattern) */
+.step-btn {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.step-btn:hover {
+  color: var(--ink);
+}
+
+.step-btn[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.step-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--brand);
+}
+
+.step-panel[hidden] {
+  display: none;
+}
+
+/* Elevated product window */
+.demo-window {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background-color: var(--page);
+  box-shadow: var(--window-shadow);
+  overflow: hidden;
+}
+
+.font-tnum {
+  font-variant-numeric: tabular-nums;
+}
