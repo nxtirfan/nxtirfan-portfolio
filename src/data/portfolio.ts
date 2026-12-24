@@ -2,7 +2,7 @@ export const profile = {
   name: 'M. Irfan Al Hakim',
   role: 'Statistics & Data Science\nBackend AI & Cloud',
   location: 'Semarang, Indonesia',
-  email: 'mirfanhakim25@gmail.com', // Replace with your custom domain email when routing is active
+  email: 'irfan@nxtirfan.tech',
   github: 'https://github.com/nxtirfan',
   linkedin: 'https://www.linkedin.com/in/nxtirfan',
   bio: 'Undergraduate in Statistics & Data Science at UNNES. I build backend AI services, deploy cloud infrastructure on AWS, and publish research in explainable machine learning.',
