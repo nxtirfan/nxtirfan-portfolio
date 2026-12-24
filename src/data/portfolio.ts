@@ -1,5 +1,5 @@
 export const profile = {
-  name: 'M. Irfan Al Hakim',
+  name: 'M Irfan Al Hakim',
   role: 'Statistics & Data Science\nBackend AI & Cloud',
   location: 'Semarang, Indonesia',
   email: 'irfan@nxtirfan.tech',
@@ -26,7 +26,7 @@ export const research = {
   doi: '10.15294/smds.v1i1.62500',
   url: 'https://journal.unnes.ac.id/journals/smds/article/view/62500',
   authors:
-    'M. Irfan Al Hakim, T. A. Rofi, T. D. Ferdiansyah, R. C. Alfiansyah, A. A. Al Muhtasib, N. A. S. Harwanti',
+    'M Irfan Al Hakim, T. A. Rofi, T. D. Ferdiansyah, R. C. Alfiansyah, A. A. Al Muhtasib, N. A. S. Harwanti',
   bestModel: 'Random Forest',
   sampleCount: 1870,
   sampleDetail: '935 flood / 935 non-flood',

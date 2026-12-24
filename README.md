@@ -1,6 +1,6 @@
 # nxtirfan-portfolio
 
-Personal portfolio of **M. Irfan Al Hakim** — work-first dark product UI inspired by Linear/Raycast with a subtle **Niigo (25:00)** violet-obsidian palette.
+Personal portfolio of **M Irfan Al Hakim** — work-first dark product UI inspired by Linear/Raycast with a subtle **Niigo (25:00)** violet-obsidian palette.
 
 ## Stack
 

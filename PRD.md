@@ -1,4 +1,4 @@
-# Portfolio Design & UX PRD — M. Irfan Al Hakim
+# Portfolio Design & UX PRD — M Irfan Al Hakim
 
 ## 1. Goal & Audience
 A calm, credible, work-first engineering portfolio serving three readers in the first 5 seconds:
