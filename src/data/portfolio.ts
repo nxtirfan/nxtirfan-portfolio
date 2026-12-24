@@ -76,7 +76,6 @@ export interface ExperienceItem {
   role: string;
   org: string;
   summary: string;
-  bullets?: string[];
 }
 
 export const experience: ExperienceItem[] = [
@@ -85,13 +84,10 @@ export const experience: ExperienceItem[] = [
     role: 'Backend AI Engineering Intern',
     org: 'FlyRank',
     summary:
-      'Built backend services covering REST APIs, database integration, authentication, containerization, and AI API integration.',
-    bullets: [
-      'Applied modern backend workflows and AI-assisted tooling to accelerate implementation and technical documentation.',
-    ],
+      'Built backend services covering REST APIs, database integration, authentication, containerization, and AI API integration. Applied modern backend workflows and AI-assisted tooling to accelerate implementation and technical documentation.',
   },
   {
-    period: 'Oct 2026',
+    period: 'Aug 2026',
     role: 'Data Validation · Economic Census',
     org: 'BPS Kota Semarang',
     summary:
@@ -113,12 +109,43 @@ export const experience: ExperienceItem[] = [
   },
 ];
 
+export const kaggle = {
+  name: 'RSNA Knee Abnormality Detection',
+  platform: 'Kaggle Competition',
+  medal: 'Silver Medal',
+  rank: 272,
+  totalTeams: 6299,
+  topPercent: 'Top 4.3%',
+  year: '2026',
+  url: 'https://www.kaggle.com/competitions/rsna-knee-abnormality-detection',
+  summary:
+    'Global medical computer vision competition evaluated across 6,299 teams. Focused on rigorous DICOM data-quality auditing, weak-label extraction from clinical radiology reports, and systematic DINOv2 validation.',
+  highlights: [
+    'Audited medical DICOM imaging datasets to catch acquisition artifacts, metadata inconsistencies, and corrupt slices before training.',
+    'Processed weak labels extracted from clinical radiology reports to expand usable supervision without polluting validation.',
+    'Evaluated DINOv2-based computer vision experiments systematically against gold-standard evaluation subsets.',
+  ],
+  stack: ['DINOv2', 'DICOM', 'PyTorch', 'Weak-Label Processing', 'Computer Vision'],
+};
+
+export const competitions = [
+  {
+    year: '2025',
+    event: 'HOLOGY 8.0 Data Mining',
+    title: 'Crowd Counting from Digital Imagery',
+    role: 'Team Kura-kura Terbalik (Competition Submission)',
+    summary:
+      'Built a resumable PyTorch computer vision pipeline on 1,900 training and 500 test images using stratified 5-fold splits by crowd-density bins, experimenting with fine-tuned ResNet and CSRNet architectures.',
+    stack: ['PyTorch', 'ResNet', 'CSRNet', '5-Fold Stratified CV'],
+  },
+];
+
 export const education = [
   {
     period: '2024 – 2028',
     degree: 'B.S. Statistics and Data Science',
     school: 'Universitas Negeri Semarang (UNNES)',
-    note: 'Faculty of Mathematics and Natural Sciences · expected Aug 2028.',
+    note: 'Faculty of Mathematics and Natural Sciences · GPA 3.74 / 4.00 · expected Aug 2028.',
   },
   {
     period: '2021 – 2024',
@@ -138,7 +165,7 @@ export const certification = {
 export const stackGroups = [
   {
     label: 'Data & ML',
-    items: ['Python', 'R', 'SQL', 'Google Earth Engine', 'Random Forest', 'XGBoost', 'LightGBM', 'SHAP'],
+    items: ['Python', 'R', 'SQL', 'DINOv2', 'DICOM Audit', 'Google Earth Engine', 'Random Forest', 'XGBoost', 'SHAP'],
   },
   {
     label: 'Backend & Web',
