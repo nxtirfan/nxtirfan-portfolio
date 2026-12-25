@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import { profile, experience, education, certification, competitions, stackGroups } from '../data/portfolio';
+import { profile, experience, education, certification, competitions, repositories, stackGroups } from '../data/portfolio';
 ---
 
 <BaseLayout
@@ -81,6 +81,28 @@ import { profile, experience, education, certification, competitions, stackGroup
           </div>
         ))}
       </div>
+    </section>
+
+    <section id="repositories" class="grid grid-cols-1 gap-8 border-t border-[var(--line)] py-14 md:grid-cols-[0.75fr_1.25fr] md:gap-16">
+      <h2 class="text-xl font-semibold tracking-tight text-[var(--ink)]">Selected repositories</h2>
+      <ul class="divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
+        {repositories.map((repo) => (
+          <li class="py-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <a
+                href={repo.url}
+                target="_blank"
+                rel="noopener"
+                class="font-mono text-[15px] font-medium text-[var(--ink)] transition-colors hover:text-[var(--brand-ink)]"
+              >
+                {repo.name} ↗
+              </a>
+              <span class="text-xs text-[var(--muted)]">{repo.lang}</span>
+            </div>
+            <p class="mt-1.5 text-sm leading-relaxed text-[var(--secondary)]">{repo.summary}</p>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section class="grid grid-cols-1 gap-8 border-t border-[var(--line)] py-14 md:grid-cols-[0.75fr_1.25fr] md:gap-16">

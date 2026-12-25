@@ -152,6 +152,37 @@ export const competitions = [
   },
 ];
 
+export const repositories = [
+  {
+    name: 'case-pipeline',
+    lang: 'Python',
+    url: 'https://github.com/nxtirfan/case-pipeline',
+    summary:
+      'Backend AI capstone turning a raw catalog into a linked PDF brief via FastAPI, SQLite, authentication, cached LLM labels, Inngest background jobs/cron, and Playwright.',
+  },
+  {
+    name: 'ai-decision-flow',
+    lang: 'TypeScript',
+    url: 'https://github.com/nxtirfan/ai-decision-flow',
+    summary:
+      'Visual AI decision workflow combining a React Flow editor with Inngest execution and OpenAI-SDK YES/NO classification steps.',
+  },
+  {
+    name: 'pdf-report-generator',
+    lang: 'Python',
+    url: 'https://github.com/nxtirfan/pdf-report-generator',
+    summary:
+      'FastAPI service that aggregates SQLite bookstore records with SQL, renders HTML templates, generates PDFs via headless Playwright, and serves links.',
+  },
+  {
+    name: 'background-job',
+    lang: 'Python',
+    url: 'https://github.com/nxtirfan/background-job',
+    summary:
+      'Async FastAPI + Inngest pipeline returning immediate HTTP 202 responses while running retryable background jobs, status polling, and cron heartbeats.',
+  },
+];
+
 export const education = [
   {
     period: '2024 – 2028',
