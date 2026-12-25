@@ -261,8 +261,8 @@ import { profile, project, kaggle, research, experience, education } from '../da
               <a href={kaggle.certUrl} target="_blank" rel="noopener" class="font-medium text-[var(--secondary)] transition-colors hover:text-[var(--ink)]">
                 Verify Silver Medal ↗
               </a>
-              <a href={kaggle.url} target="_blank" rel="noopener" class="font-medium text-[var(--secondary)] transition-colors hover:text-[var(--ink)]">
-                Kaggle page ↗
+              <a href={kaggle.repoUrl} target="_blank" rel="noopener" class="font-medium text-[var(--secondary)] transition-colors hover:text-[var(--ink)]">
+                Team repo ↗
               </a>
             </div>
           </div>
@@ -293,16 +293,16 @@ import { profile, project, kaggle, research, experience, education } from '../da
 
             <div class="mt-7 grid grid-cols-1 gap-4 border-t border-[var(--line)] pt-6 text-sm sm:grid-cols-3">
               <div>
-                <div class="font-medium text-[var(--ink)]">DICOM Audit</div>
-                <p class="mt-0.5 text-xs leading-relaxed text-[var(--secondary)]">Artifacts, metadata &amp; corrupt slice checks</p>
+                <div class="font-medium text-[var(--ink)]">Private LB (70%)</div>
+                <p class="mt-0.5 font-mono text-xs text-[var(--secondary)] font-tnum">{kaggle.privateScore.toFixed(3)} macro ROC-AUC</p>
               </div>
               <div>
-                <div class="font-medium text-[var(--ink)]">Weak Labels</div>
-                <p class="mt-0.5 text-xs leading-relaxed text-[var(--secondary)]">Extracted from clinical radiology reports</p>
+                <div class="font-medium text-[var(--ink)]">Public LB (30%)</div>
+                <p class="mt-0.5 font-mono text-xs text-[var(--secondary)] font-tnum">{kaggle.publicScore.toFixed(3)} (#{kaggle.publicRank} → #{kaggle.rank})</p>
               </div>
               <div>
-                <div class="font-medium text-[var(--ink)]">DINOv2</div>
-                <p class="mt-0.5 text-xs leading-relaxed text-[var(--secondary)]">Validated on gold-standard subsets</p>
+                <div class="font-medium text-[var(--ink)]">Final blend (g8a)</div>
+                <p class="mt-0.5 text-xs leading-relaxed text-[var(--secondary)]">CoAtNet, R6 &amp; ConvNeXt-T 2.5D</p>
               </div>
             </div>
           </div>

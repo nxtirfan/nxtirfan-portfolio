@@ -7,7 +7,7 @@ import { kaggle } from '../../data/portfolio';
 
 <BaseLayout
   title="RSNA Knee Abnormality Detection · Kaggle Silver Medal | M Irfan Al Hakim"
-  description="Kaggle Silver Medal (Rank 272 / 6,299 teams, top 4.3%) in RSNA Knee Abnormality Detection using DICOM quality auditing, radiology-report weak labels, and DINOv2."
+  description="Kaggle Silver Medal (Rank 272 / 6,299 teams, top 4.3%, Private LB 0.944) in RSNA Knee Abnormality Detection with Team Krazy KIller."
 >
   <Navbar />
 
@@ -18,7 +18,7 @@ import { kaggle } from '../../data/portfolio';
 
     <header class="mt-8 border-b border-[var(--line)] pb-12">
       <p class="text-[13px] font-medium text-[var(--brand-ink)]">
-        Kaggle Competition — {kaggle.medal} ({kaggle.year})
+        Kaggle Competition, {kaggle.medal} ({kaggle.team}, {kaggle.year})
       </p>
       <h1 class="display-h1 mt-3 max-w-3xl text-[var(--ink)]">
         {kaggle.name}
@@ -31,27 +31,30 @@ import { kaggle } from '../../data/portfolio';
         <a href={kaggle.certUrl} target="_blank" rel="noopener" class="btn-brand">
           Verify Silver Medal ↗
         </a>
-        <a href={kaggle.url} target="_blank" rel="noopener" class="text-link text-sm">
-          Kaggle competition page ↗
+        <a href={kaggle.repoUrl} target="_blank" rel="noopener" class="text-link text-sm">
+          Team repo (GitHub) ↗
+        </a>
+        <a href={kaggle.url} target="_blank" rel="noopener" class="text-sm font-medium text-[var(--secondary)] transition-colors hover:text-[var(--ink)]">
+          Kaggle competition ↗
         </a>
       </div>
 
       <dl class="mt-10 grid grid-cols-2 gap-6 text-sm sm:grid-cols-4">
         <div>
-          <dt class="text-xs text-[var(--muted)]">Standing</dt>
+          <dt class="text-xs text-[var(--muted)]">Final Standing</dt>
           <dd class="mt-1 font-semibold text-[var(--ink)] font-tnum">Rank {kaggle.rank} / {kaggle.totalTeams.toLocaleString('en-US')}</dd>
         </div>
         <div>
-          <dt class="text-xs text-[var(--muted)]">Percentile</dt>
-          <dd class="mt-1 font-semibold text-[var(--brand-ink)]">{kaggle.topPercent} ({kaggle.medal})</dd>
+          <dt class="text-xs text-[var(--muted)]">Private LB (70%)</dt>
+          <dd class="mt-1 font-semibold text-[var(--brand-ink)] font-tnum">{kaggle.privateScore.toFixed(3)} ({kaggle.topPercent})</dd>
         </div>
         <div>
-          <dt class="text-xs text-[var(--muted)]">Backbone</dt>
-          <dd class="mt-1 font-medium text-[var(--ink)]">DINOv2</dd>
+          <dt class="text-xs text-[var(--muted)]">Public LB (30%)</dt>
+          <dd class="mt-1 font-medium text-[var(--ink)] font-tnum">{kaggle.publicScore.toFixed(3)} (#{kaggle.publicRank})</dd>
         </div>
         <div>
-          <dt class="text-xs text-[var(--muted)]">Modality</dt>
-          <dd class="mt-1 font-medium text-[var(--ink)]">Medical DICOM + Reports</dd>
+          <dt class="text-xs text-[var(--muted)]">Final Ensemble</dt>
+          <dd class="mt-1 font-medium text-[var(--ink)]">CoAtNet, R6 &amp; ConvNeXt-T</dd>
         </div>
       </dl>
     </header>
@@ -82,11 +85,12 @@ import { kaggle } from '../../data/portfolio';
           <span class="text-sm font-medium text-[var(--ink)]">Leaderboard position</span>
           <span class="font-mono text-sm text-[var(--brand-ink)] font-tnum">#{kaggle.rank} of {kaggle.totalTeams.toLocaleString('en-US')}</span>
         </div>
-        <div class="mt-4 h-2.5 overflow-hidden rounded-full bg-[var(--line)]">
+        <div class="relative mt-4 h-2.5 overflow-hidden rounded-full bg-[var(--line)]">
           <div class="h-full rounded-full bg-[var(--brand)]" style="width: 4.3%" />
+          <span class="absolute top-0 bottom-0 left-[5%] w-px bg-[var(--ink)]/35" aria-hidden="true" />
         </div>
-        <p class="mt-3 text-xs text-[var(--muted)]">
-          Placed inside the Silver Medal bracket (top 4.3% of competing teams worldwide).
+        <p class="mt-3 text-xs leading-relaxed text-[var(--muted)]">
+          Placed inside the Silver Medal bracket (top 4.3%, silver cutoff at 5%). Team repository maintained by teammate PashaAkrilian under {kaggle.team}; competition solution credits public baselines by goodpjw2008, heliosli, and nartaa. Research and competition code only, not a clinically validated system.
         </p>
       </div>
     </section>

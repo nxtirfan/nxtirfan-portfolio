@@ -112,27 +112,32 @@ export const experience: ExperienceItem[] = [
 export const kaggle = {
   name: 'RSNA Knee Abnormality Detection',
   platform: 'Kaggle Competition',
+  team: 'Team Krazy KIller',
   medal: 'Silver Medal',
   rank: 272,
+  publicRank: 757,
   totalTeams: 6299,
   topPercent: 'Top 4.3%',
+  privateScore: 0.944,
+  publicScore: 0.958,
   year: '2026',
   url: 'https://www.kaggle.com/competitions/rsna-knee-abnormality-detection',
   certUrl: 'https://www.kaggle.com/certification/competitions/nxtirfan/rsna-knee-abnormality-detection',
+  repoUrl: 'https://github.com/PashaAkrilian/RSNA-Knee-Abnormality-Detection',
   summary:
-    'Global medical computer vision competition evaluated across 6,299 teams. Focused on rigorous DICOM data-quality auditing, weak-label extraction from clinical radiology reports, and systematic DINOv2 validation.',
+    'Global medical computer vision competition (12 knee abnormalities, macro ROC-AUC) across 6,299 teams with Team Krazy KIller. Reached Private LB 0.944 (Public 0.958), climbing +485 places on the private shakeup.',
   highlights: [
-    'Audited medical DICOM imaging datasets to catch acquisition artifacts, metadata inconsistencies, and corrupt slices before training.',
-    'Processed weak labels extracted from clinical radiology reports to expand usable supervision without polluting validation.',
-    'Evaluated DINOv2-based computer vision experiments systematically against gold-standard evaluation subsets.',
+    'Tackled extreme label sparsity: 98–99% of structured labels were missing (only 58 gold-labeled studies), with remaining supervision in clinical radiology reports across 9 languages and ~50% missing laterality.',
+    'Contributed to DICOM data-quality auditing, weak-label extraction from clinical radiology reports, and DINOv2 modeling experiments alongside the team pipeline.',
+    'Final submission (g8a) used a 3-family per-finding rank blend built on public baselines (goodpjw2008, heliosli, nartaa): Raptor (CoAtNet 384px + mirrored 224px + S6F ConvNeXt), Compact (R6 4-fold flip-TTA), and the team’s distilled ConvNeXt-T 2.5D student.',
   ],
   pipeline: [
-    { step: '01', label: 'DICOM Audit', detail: 'Detect acquisition artifacts, corrupt slices & metadata issues' },
-    { step: '02', label: 'Weak Labels', detail: 'Extract structured signals from clinical radiology reports' },
-    { step: '03', label: 'DINOv2 Modeling', detail: 'Iterate on representation learning and CV training runs' },
-    { step: '04', label: 'Gold Validation', detail: 'Evaluate systematically against clean gold-standard subsets' },
+    { step: '01', label: 'DICOM Audit & Cache', detail: 'Exhaustive quality checks, 16 slices/series at 0.5 mm/px, 224×224 cache' },
+    { step: '02', label: 'Weak Labeling', detail: 'Rule-based extractor over 9-language clinical radiology reports' },
+    { step: '03', label: '3-Family Blend (g8a)', detail: 'CoAtNet Raptor + S6F ConvNeXt, R6 flip-TTA & ConvNeXt-T 2.5D student' },
+    { step: '04', label: 'Evaluation & Shakeup', detail: 'Macro ROC-AUC: 0.958 Public (#757) to 0.944 Private (#272, +485 ranks)' },
   ],
-  stack: ['DINOv2', 'DICOM', 'PyTorch', 'Weak-Label Processing', 'Computer Vision'],
+  stack: ['PyTorch', 'CoAtNet', 'ConvNeXt-T 2.5D', 'DICOM Audit', 'Weak Labels', 'DINOv2'],
 };
 
 export const competitions = [
