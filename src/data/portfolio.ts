@@ -154,6 +154,13 @@ export const competitions = [
 
 export const repositories = [
   {
+    name: 'flood-dem-lab',
+    lang: 'Python',
+    url: 'https://github.com/nxtirfan/flood-dem-lab',
+    summary:
+      'Reproducible spatial-CV, paired block bootstrap, calibration, and SHA-256 verification toolkit for the verified v29 DEM flood-susceptibility benchmark (20 pytest checks + CI).',
+  },
+  {
     name: 'case-pipeline',
     lang: 'Python',
     url: 'https://github.com/nxtirfan/case-pipeline',
