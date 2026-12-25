@@ -10,8 +10,11 @@ interface Props {
 
 const {
   title = 'M Irfan Al Hakim · Cloud Systems & Applied ML',
-  description = 'Portfolio of M Irfan Al Hakim. Cloud-deployed web systems on AWS (Attendify) and published research in explainable ensemble learning (SMDS).',
+  description = 'Portfolio of M Irfan Al Hakim. Cloud-deployed web systems on AWS (Attendify), Kaggle Silver Medal, and published research in explainable ensemble learning (SMDS).',
 } = Astro.props;
+
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const ogImageUrl = Astro.site ? new URL('/og-image.png', Astro.site).toString() : '/og-image.png';
 ---
 
 <!doctype html>
@@ -21,11 +24,21 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="nxtirfan" />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="nxtirfan — Building cloud systems and explainable ML" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -35,6 +48,8 @@ const {
       try {
         if (localStorage.getItem('theme') === 'dark') {
           document.documentElement.classList.add('dark');
+          const m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#131217');
         }
       } catch {}
     </script>

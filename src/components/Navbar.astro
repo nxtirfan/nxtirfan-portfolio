@@ -89,6 +89,8 @@ const isActive = (href: string) => {
     const sync = () => {
       const dark = document.documentElement.classList.contains('dark');
       btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#131217' : '#ffffff');
     };
     sync();
     btn.addEventListener('click', () => {

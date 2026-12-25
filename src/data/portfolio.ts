@@ -88,7 +88,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     period: 'Aug 2026',
-    role: 'Data Validation · Economic Census',
+    role: 'Data Validation Officer, Economic Census',
     org: 'BPS Kota Semarang',
     summary:
       'Audited Economic Census submissions from field officers (PPL) to catch anomalies, inconsistencies, and entry errors prior to downstream processing.',
@@ -118,12 +118,19 @@ export const kaggle = {
   topPercent: 'Top 4.3%',
   year: '2026',
   url: 'https://www.kaggle.com/competitions/rsna-knee-abnormality-detection',
+  certUrl: 'https://www.kaggle.com/certification/competitions/nxtirfan/rsna-knee-abnormality-detection',
   summary:
     'Global medical computer vision competition evaluated across 6,299 teams. Focused on rigorous DICOM data-quality auditing, weak-label extraction from clinical radiology reports, and systematic DINOv2 validation.',
   highlights: [
     'Audited medical DICOM imaging datasets to catch acquisition artifacts, metadata inconsistencies, and corrupt slices before training.',
     'Processed weak labels extracted from clinical radiology reports to expand usable supervision without polluting validation.',
     'Evaluated DINOv2-based computer vision experiments systematically against gold-standard evaluation subsets.',
+  ],
+  pipeline: [
+    { step: '01', label: 'DICOM Audit', detail: 'Detect acquisition artifacts, corrupt slices & metadata issues' },
+    { step: '02', label: 'Weak Labels', detail: 'Extract structured signals from clinical radiology reports' },
+    { step: '03', label: 'DINOv2 Modeling', detail: 'Iterate on representation learning and CV training runs' },
+    { step: '04', label: 'Gold Validation', detail: 'Evaluate systematically against clean gold-standard subsets' },
   ],
   stack: ['DINOv2', 'DICOM', 'PyTorch', 'Weak-Label Processing', 'Computer Vision'],
 };

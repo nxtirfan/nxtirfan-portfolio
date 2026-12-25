@@ -28,8 +28,11 @@ import { kaggle } from '../../data/portfolio';
       </p>
 
       <div class="mt-7 flex flex-wrap items-center gap-5">
-        <a href={kaggle.url} target="_blank" rel="noopener" class="btn-brand">
-          View Kaggle competition ↗
+        <a href={kaggle.certUrl} target="_blank" rel="noopener" class="btn-brand">
+          Verify Silver Medal ↗
+        </a>
+        <a href={kaggle.url} target="_blank" rel="noopener" class="text-link text-sm">
+          Kaggle competition page ↗
         </a>
       </div>
 
@@ -63,6 +66,16 @@ import { kaggle } from '../../data/portfolio';
           </li>
         ))}
       </ul>
+
+      <ol class="mt-10 divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
+        {kaggle.pipeline.map((item) => (
+          <li class="grid grid-cols-1 gap-2 py-5 sm:grid-cols-[4rem_14rem_1fr] sm:items-baseline">
+            <span class="font-mono text-xs text-[var(--brand-ink)] font-tnum">{item.step}</span>
+            <h3 class="text-[15px] font-medium text-[var(--ink)]">{item.label}</h3>
+            <p class="text-sm text-[var(--secondary)]">{item.detail}</p>
+          </li>
+        ))}
+      </ol>
 
       <div class="mt-10 max-w-2xl rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
