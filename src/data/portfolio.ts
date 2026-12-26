@@ -16,7 +16,8 @@ export interface MetricItem {
 }
 
 export const research = {
-  venue: 'SMDS · Vol. 1 No. 1, pp. 22–47',
+  venue: 'SMDS · Vol. 1 No. 1 (2026), pp. 22–47',
+  year: '2026',
   period: 'Jul–Sep 2026',
   title:
     'Comparative explainable ensemble learning for flood susceptibility mapping using Sentinel-1-derived flood inventory and multi-source geospatial data',
@@ -24,6 +25,7 @@ export const research = {
   summary:
     'Benchmarked seven ensemble algorithms against a balanced Sentinel-1 SAR binary flood inventory (March 2024 event) using Google Earth Engine predictors and SHAP interpretability.',
   doi: '10.15294/smds.v1i1.62500',
+  doiUrl: 'https://doi.org/10.15294/smds.v1i1.62500',
   url: 'https://journal.unnes.ac.id/journals/smds/article/view/62500',
   authors:
     'M Irfan Al Hakim, T. A. Rofi, T. D. Ferdiansyah, R. C. Alfiansyah, A. A. Al Muhtasib, N. A. S. Harwanti',
@@ -36,6 +38,15 @@ export const research = {
     { label: 'F1-Score', value: 0.816, note: 'Optimized threshold' },
     { label: 'Accuracy', value: 0.791, note: 'Balanced test split' },
   ] satisfies MetricItem[],
+  modelResults: [
+    { model: 'Random Forest', auc: '0.852', acc: '0.791', prec: '0.727', recall: '0.932', f1: '0.816', cvRandom: '0.842 ± 0.019', cvSpatial: '0.593 ± 0.094' },
+    { model: 'Stacking Ensemble', auc: '0.850', acc: '0.793', prec: '0.747', recall: '0.885', f1: '0.810', cvRandom: '0.841 ± 0.018', cvSpatial: '0.603 ± 0.094' },
+    { model: 'CatBoost', auc: '0.849', acc: '0.786', prec: '0.743', recall: '0.876', f1: '0.804', cvRandom: '0.835 ± 0.018', cvSpatial: '0.565 ± 0.079' },
+    { model: 'XGBoost', auc: '0.842', acc: '0.778', prec: '0.720', recall: '0.910', f1: '0.804', cvRandom: '0.825 ± 0.017', cvSpatial: '0.602 ± 0.081' },
+    { model: 'LightGBM', auc: '0.836', acc: '0.782', prec: '0.734', recall: '0.885', f1: '0.802', cvRandom: '0.824 ± 0.021', cvSpatial: '0.614 ± 0.089' },
+    { model: 'Extra Trees', auc: '0.835', acc: '0.778', prec: '0.766', recall: '0.799', f1: '0.782', cvRandom: '0.831 ± 0.020', cvSpatial: '0.591 ± 0.082' },
+    { model: 'Gradient Boosting', auc: '0.831', acc: '0.767', prec: '0.736', recall: '0.833', f1: '0.782', cvRandom: '0.816 ± 0.021', cvSpatial: '0.598 ± 0.072' },
+  ],
   models: [
     'Random Forest',
     'Extra Trees',
@@ -65,7 +76,7 @@ export const project = {
     'Cloud-deployed GPS & selfie attendance platform for schools (Admin, Teacher, Student roles). Successor to the archived PresensiGPS project, rebuilt with canonical migrations, leave-approval workflows, map monitoring, and automated daily absence scheduling.',
   highlights: [
     'Deployed on AWS EC2 (t3.micro, Amazon Linux 2023, ap-southeast-2) behind Nginx, PHP-FPM, MariaDB 10.5, and Let’s Encrypt TLS on attendify-app.xyz.',
-    'Zero-SSH administration through AWS Systems Manager (SSM) with Security Group restricted exclusively to ports 80 and 443.',
+    'Zero-SSH administration through AWS Systems Manager (SSM) with Security Group restricted exclusively to ports 80 (HTTP-to-HTTPS redirect / Let’s Encrypt) and 443 (HTTPS).',
     'Automated logical mysqldump backups to Amazon S3, 20 GB EBS volume snapshots, and CloudWatch CPU/memory monitoring across four log groups.',
   ],
   stack: ['Laravel 10', 'MariaDB', 'Blade', 'Leaflet', 'Vite 5', 'AWS EC2', 'S3', 'CloudWatch', 'SSM', 'Nginx'],
@@ -75,6 +86,7 @@ export interface ExperienceItem {
   period: string;
   role: string;
   org: string;
+  note?: string;
   summary: string;
 }
 
@@ -90,6 +102,7 @@ export const experience: ExperienceItem[] = [
     period: 'Aug 2026',
     role: 'Data Validation Officer, Economic Census',
     org: 'BPS Kota Semarang',
+    note: 'Short-term field contract alongside remote FlyRank internship',
     summary:
       'Audited Economic Census submissions from field officers (PPL) to catch anomalies, inconsistencies, and entry errors prior to downstream processing.',
   },
@@ -113,6 +126,7 @@ export const kaggle = {
   name: 'RSNA Knee Abnormality Detection',
   platform: 'Kaggle Competition',
   team: 'Team Krazy KIller',
+  teamSize: 3,
   medal: 'Silver Medal',
   rank: 272,
   publicRank: 757,
@@ -125,16 +139,16 @@ export const kaggle = {
   certUrl: 'https://www.kaggle.com/certification/competitions/nxtirfan/rsna-knee-abnormality-detection',
   repoUrl: 'https://github.com/PashaAkrilian/RSNA-Knee-Abnormality-Detection',
   summary:
-    'Global medical computer vision competition (12 knee abnormalities, macro ROC-AUC) across 6,299 teams with Team Krazy KIller. Reached Private LB 0.944 (Public 0.958), climbing +485 places on the private shakeup.',
+    'Global medical computer vision competition (12 knee abnormalities, macro ROC-AUC) across 6,299 teams with the 3-person Team Krazy KIller. Reached Private LB 0.944 (Public 0.958), climbing +485 places on the private shakeup.',
   highlights: [
     'Tackled extreme label sparsity: 98–99% of structured labels were missing (only 58 gold-labeled studies), with remaining supervision in clinical radiology reports across 9 languages and ~50% missing laterality.',
     'Contributed to DICOM data-quality auditing, weak-label extraction from clinical radiology reports, and DINOv2 modeling experiments alongside the team pipeline.',
-    'Final submission (g8a) used a 3-family per-finding rank blend built on public baselines (goodpjw2008, heliosli, nartaa): Raptor (CoAtNet 384px + mirrored 224px + S6F ConvNeXt), Compact (R6 4-fold flip-TTA), and the team’s distilled ConvNeXt-T 2.5D student.',
+    'Final selected submission used a 3-family per-finding rank blend built on public baselines (goodpjw2008, heliosli, nartaa): Raptor (CoAtNet 384px + mirrored 224px + S6F ConvNeXt), Compact (R6 4-fold flip-TTA), and the team’s distilled ConvNeXt-T 2.5D student.',
   ],
   pipeline: [
     { step: '01', label: 'DICOM Audit & Cache', detail: 'Exhaustive quality checks, 16 slices/series at 0.5 mm/px, 224×224 cache' },
     { step: '02', label: 'Weak Labeling', detail: 'Rule-based extractor over 9-language clinical radiology reports' },
-    { step: '03', label: '3-Family Blend (g8a)', detail: 'CoAtNet Raptor + S6F ConvNeXt, R6 flip-TTA & ConvNeXt-T 2.5D student' },
+    { step: '03', label: '3-Family Rank Blend', detail: 'CoAtNet Raptor + S6F ConvNeXt, R6 flip-TTA & ConvNeXt-T 2.5D student' },
     { step: '04', label: 'Evaluation & Shakeup', detail: 'Macro ROC-AUC: 0.958 Public (#757) to 0.944 Private (#272, +485 ranks)' },
   ],
   stack: ['PyTorch', 'CoAtNet', 'ConvNeXt-T 2.5D', 'DICOM Audit', 'Weak Labels', 'DINOv2'],
@@ -215,11 +229,11 @@ export const certification = {
 export const stackGroups = [
   {
     label: 'Data & ML',
-    items: ['Python', 'R', 'SQL', 'DINOv2', 'DICOM Audit', 'Google Earth Engine', 'Random Forest', 'XGBoost', 'SHAP'],
+    items: ['Python', 'R', 'SQL', 'PyTorch', 'DINOv2', 'DICOM Audit', 'Google Earth Engine', 'Random Forest', 'XGBoost', 'SHAP'],
   },
   {
     label: 'Backend & Web',
-    items: ['REST APIs', 'AI API Integration', 'Laravel 10', 'MariaDB / MySQL', 'Astro', 'Tailwind CSS', 'TypeScript'],
+    items: ['FastAPI', 'REST APIs', 'AI API Integration', 'Inngest', 'Playwright', 'Laravel 10', 'SQLite', 'MariaDB / MySQL', 'Astro', 'Tailwind CSS', 'TypeScript'],
   },
   {
     label: 'Cloud & Network',

@@ -22,6 +22,9 @@
     --brand: #6d3f85;
     --brand-hover: #58316d;
     --brand-ink: #64367c;
+    --btn-bg: #6d3f85;
+    --btn-hover: #58316d;
+    --btn-ink: #ffffff;
     --footer-bg: #130f1e;
     --footer-ink: #f5f2fa;
     --footer-muted: #c2b8d4;
@@ -45,6 +48,9 @@
     --brand: #9a74b8;
     --brand-hover: #b18fcf;
     --brand-ink: #c6a8df;
+    --btn-bg: #c6a8df;
+    --btn-hover: #d5bde8;
+    --btn-ink: #130f1e;
     --footer-bg: #0e0d12;
     --footer-ink: #eceaf2;
     --footer-muted: #9e96ae;
@@ -158,8 +164,8 @@
   height: 40px;
   padding-inline: 18px;
   border-radius: 8px;
-  background-color: var(--brand);
-  color: #fff;
+  background-color: var(--btn-bg);
+  color: var(--btn-ink);
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
@@ -167,7 +173,7 @@
 }
 
 .btn-brand:hover {
-  background-color: var(--brand-hover);
+  background-color: var(--btn-hover);
 }
 
 /* Interactive vertical step list — left indicator hugs active row cleanly */

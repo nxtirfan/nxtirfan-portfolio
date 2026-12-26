@@ -33,8 +33,11 @@ import { profile, project, kaggle, research, experience, education } from '../da
               <a href="#attendify" class="btn-brand">
                 See selected work
               </a>
-              <a href="/about" class="text-link text-sm">
-                About and background →
+              <a href="/M-Irfan-Al-Hakim-CV.pdf" target="_blank" rel="noopener" class="text-link text-sm">
+                CV (PDF) ↗
+              </a>
+              <a href="/about" class="text-sm font-medium text-[var(--secondary)] transition-colors hover:text-[var(--ink)]">
+                About →
               </a>
             </div>
           </div>
@@ -176,8 +179,8 @@ import { profile, project, kaggle, research, experience, education } from '../da
           <div id="step-panel-1" role="tabpanel" aria-labelledby="step-tab-1" class="step-panel bg-[var(--surface)] p-3 sm:p-4">
             <Image
               src={dashboardImg}
-              alt="Attendify Admin Dashboard showing 7-day attendance trends and leave approval queue"
-              class="block w-full rounded-lg border border-[var(--line)]"
+              alt="Attendify Admin Dashboard (Indonesian UI) showing 7-day attendance trends and leave approval queue"
+              class="block w-full rounded-lg border border-[var(--line)] dark:brightness-95"
               widths={[640, 1200]}
               sizes="(max-width: 1024px) 92vw, 680px"
             />
@@ -186,8 +189,8 @@ import { profile, project, kaggle, research, experience, education } from '../da
           <div id="step-panel-2" role="tabpanel" aria-labelledby="step-tab-2" class="step-panel bg-[var(--surface)] p-3 sm:p-4" hidden>
             <Image
               src={monitoringImg}
-              alt="Attendify Live Monitoring screen with check-in timestamps, selfie thumbnails, and map pins"
-              class="block w-full rounded-lg border border-[var(--line)]"
+              alt="Attendify Live Monitoring screen (Indonesian UI) with check-in timestamps, selfie thumbnails, and map pins"
+              class="block w-full rounded-lg border border-[var(--line)] dark:brightness-95"
               widths={[640, 1200]}
               sizes="(max-width: 1024px) 92vw, 680px"
             />
@@ -196,7 +199,7 @@ import { profile, project, kaggle, research, experience, education } from '../da
           <div id="step-panel-3" role="tabpanel" aria-labelledby="step-tab-3" class="step-panel bg-[var(--page)] p-5 sm:p-7" hidden>
             <div class="flex items-center justify-between border-b border-[var(--line)] pb-3 text-xs text-[var(--muted)]">
               <span>Users to <strong class="font-medium text-[var(--ink)]">attendify-app.xyz</strong></span>
-              <span>HTTPS port 443 only</span>
+              <span>Ports 80 (HTTP→HTTPS) &amp; 443</span>
             </div>
 
             <div class="mt-5 rounded-xl border border-dashed border-[var(--line-strong)] bg-[var(--surface)] p-4">
@@ -254,14 +257,14 @@ import { profile, project, kaggle, research, experience, education } from '../da
             <p class="mt-4 max-w-md text-[15px] leading-relaxed text-[var(--secondary)]">
               {kaggle.summary}
             </p>
-            <div class="mt-7 flex flex-wrap gap-5 text-sm">
-              <a href="/work/rsna-knee" class="text-link">
-                Read competition breakdown →
+            <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              <a href="/work/rsna-knee" class="text-link whitespace-nowrap">
+                Competition breakdown →
               </a>
-              <a href={kaggle.certUrl} target="_blank" rel="noopener" class="font-medium text-[var(--secondary)] transition-colors hover:text-[var(--ink)]">
+              <a href={kaggle.certUrl} target="_blank" rel="noopener" class="whitespace-nowrap font-medium text-[var(--secondary)] transition-colors hover:text-[var(--ink)]">
                 Verify Silver Medal ↗
               </a>
-              <a href={kaggle.repoUrl} target="_blank" rel="noopener" class="font-medium text-[var(--secondary)] transition-colors hover:text-[var(--ink)]">
+              <a href={kaggle.repoUrl} target="_blank" rel="noopener" class="whitespace-nowrap font-medium text-[var(--secondary)] transition-colors hover:text-[var(--ink)]">
                 Team repo ↗
               </a>
             </div>
@@ -301,7 +304,7 @@ import { profile, project, kaggle, research, experience, education } from '../da
                 <p class="mt-0.5 font-mono text-xs text-[var(--secondary)] font-tnum">{kaggle.publicScore.toFixed(3)} (#{kaggle.publicRank} → #{kaggle.rank})</p>
               </div>
               <div>
-                <div class="font-medium text-[var(--ink)]">Final blend (g8a)</div>
+                <div class="font-medium text-[var(--ink)]">Final blend</div>
                 <p class="mt-0.5 text-xs leading-relaxed text-[var(--secondary)]">CoAtNet, R6 &amp; ConvNeXt-T 2.5D</p>
               </div>
             </div>
@@ -350,7 +353,7 @@ import { profile, project, kaggle, research, experience, education } from '../da
             </div>
 
             <div class="p-6 sm:p-8">
-              <p class="text-[13px] font-medium text-[var(--brand-ink)]">SMDS Journal, Vol. 1 No. 1</p>
+              <p class="text-[13px] font-medium text-[var(--brand-ink)]">SMDS Journal, Vol. 1 No. 1 ({research.year})</p>
               <h3 class="mt-2 text-xl font-semibold leading-snug tracking-tight text-[var(--ink)] sm:text-2xl">
                 {research.title}
               </h3>
@@ -375,7 +378,7 @@ import { profile, project, kaggle, research, experience, education } from '../da
               Background
             </h2>
             <p class="mt-2 text-sm text-[var(--secondary)]">
-              Selected roles, education, and competition entries.
+              Selected roles and education.
             </p>
             <a href="/about" class="text-link mt-5 inline-block text-sm">
               Full timeline, repos, and credentials →

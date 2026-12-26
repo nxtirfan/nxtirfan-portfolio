@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import { profile, experience, education, certification, competitions, repositories, stackGroups } from '../data/portfolio';
+import { profile, experience, education, certification, kaggle, research, competitions, repositories, stackGroups } from '../data/portfolio';
 ---
 
 <BaseLayout
@@ -43,6 +43,7 @@ import { profile, experience, education, certification, competitions, repositori
               <span class="text-xs text-[var(--muted)] font-tnum">{item.period}</span>
             </div>
             <p class="mt-0.5 text-sm text-[var(--brand-ink)]">{item.org}</p>
+            {item.note && <p class="mt-1 text-xs text-[var(--muted)]">{item.note}</p>}
             <p class="mt-2.5 text-sm leading-relaxed text-[var(--secondary)]">{item.summary}</p>
           </li>
         ))}
@@ -69,6 +70,24 @@ import { profile, experience, education, certification, competitions, repositori
           </div>
           <a href={certification.url} target="_blank" rel="noopener" class="text-link text-sm">
             Verify ↗
+          </a>
+        </div>
+        <div class="flex flex-wrap items-baseline justify-between gap-4 py-5">
+          <div>
+            <h3 class="text-[15px] font-medium text-[var(--ink)]">Kaggle {kaggle.medal} — {kaggle.name}</h3>
+            <p class="mt-0.5 text-sm text-[var(--secondary)]">Rank #{kaggle.rank} of {kaggle.totalTeams.toLocaleString('en-US')} teams ({kaggle.topPercent}, {kaggle.year})</p>
+          </div>
+          <a href={kaggle.certUrl} target="_blank" rel="noopener" class="text-link text-sm">
+            Verify ↗
+          </a>
+        </div>
+        <div class="flex flex-wrap items-baseline justify-between gap-4 py-5">
+          <div>
+            <h3 class="text-[15px] font-medium text-[var(--ink)]">Published Research — SMDS Journal</h3>
+            <p class="mt-0.5 text-sm text-[var(--secondary)]">{research.venue} · DOI {research.doi}</p>
+          </div>
+          <a href={research.doiUrl} target="_blank" rel="noopener" class="text-link text-sm">
+            Read ↗
           </a>
         </div>
       </div>
