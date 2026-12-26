@@ -158,7 +158,7 @@ export const repositories = [
     lang: 'Python',
     url: 'https://github.com/nxtirfan/flood-dem-lab',
     summary:
-      'Reproducible spatial-CV, paired block bootstrap, calibration, and SHA-256 verification toolkit for the verified v29 DEM flood-susceptibility benchmark (20 pytest checks + CI).',
+      'Spatial-CV benchmark comparing global 30 m DEMs (SRTM, GLO-30, AW3D30) for coastal flood mapping, showing DEM choice outweighs tree-ensemble tuning across 8 models. Tested with pytest and CI.',
   },
   {
     name: 'case-pipeline',
